@@ -45,7 +45,7 @@ export function upgradeMaterials(car) {
   return materials;
 }
 
-async function loadMarkings(url) {
+export async function loadMarkings(url) {
   const texture = await new TextureLoader().loadAsync(url);
   texture.wrapS = RepeatWrapping;
   texture.wrapT = RepeatWrapping;
@@ -58,8 +58,7 @@ async function loadMarkings(url) {
  * The weld, carried into 3D: markings left of the car's centreline are #16, right of it #44.
  * Patches the stock shader to pick one of two textures by world position.
  */
-export async function splitMarkings(material, { num16, num44 }) {
-  const [leftMap, rightMap] = await Promise.all([loadMarkings(num16), loadMarkings(num44)]);
+export function splitMarkings(material, { leftMap, rightMap }) {
   material.map = rightMap;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.leftMap = { value: leftMap };

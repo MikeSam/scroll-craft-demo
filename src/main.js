@@ -5,6 +5,7 @@ import { isPhone, prefersReducedMotion } from './lib/media.js';
 import { createBackdrop } from './scenes/backdrop.js';
 import { createHamilton, createLeclerc } from './scenes/drivers.js';
 import { createHero } from './scenes/hero.js';
+import { createLoader } from './scenes/loader.js';
 import { createMachine } from './scenes/machine.js';
 import { finalePhases } from './scenes/phases.js';
 import { createSeam } from './scenes/seam.js';
@@ -29,7 +30,7 @@ const { acts } = window.ScrollCraft.mount(document.body);
 const [hero, leclerc, hamilton, finale] = acts;
 
 const backdrop = createBackdrop(acts);
-const machineScene = createMachine(finale, { wake });
+const machineScene = createMachine(finale, { wake, loader: createLoader() });
 const scenes = [
   createHero(hero),
   createLeclerc(leclerc),

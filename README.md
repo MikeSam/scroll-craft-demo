@@ -22,7 +22,7 @@ To publish, upload the contents of `dist/`. It works from any folder.
 
 Vite, plain JavaScript modules and CSS, with three.js for the car.
 
-- `src/scenes/` one file per act, plus the red line and the backdrop
+- `src/scenes/` one file per act, plus the start-light loader, the red line and the backdrop
 - `src/car/` the 3D car, its camera path, and what the visitor does to it
 - `src/styles/` one stylesheet per scene
 - `src/scrollcraft.js` the scroll engine, used unmodified

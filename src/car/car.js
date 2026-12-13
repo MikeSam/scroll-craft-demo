@@ -6,6 +6,7 @@ import {
   NeutralToneMapping,
   PerspectiveCamera,
   Scene,
+  TextureLoader,
   Vector3,
   WebGLRenderer,
 } from 'three';
@@ -17,7 +18,7 @@ import num44 from '../assets/num44.webp';
 import shadow from '../assets/shadow.webp';
 import { ramp } from '../lib/math.js';
 import { bakeGarageLight, createFloor } from './garage.js';
-import { splitMarkings, upgradeMaterials } from './materials.js';
+import { loadMarkings, splitMarkings, upgradeMaterials } from './materials.js';
 
 // Warm at floor level. Cool enough overhead to cancel the warm softbox, so white paint reads as white.
 const KEY_LIGHT = { low: new Color('#fff0e4'), overhead: new Color('#f3f5ff') };
@@ -42,13 +43,18 @@ export async function createCar(canvas, { maxPixelRatio = 2, reflection = true }
   scene.add(keyLight);
 
   const car = new Group();
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(model);
+  const [gltf, leftMap, rightMap, shadowMap] = await Promise.all([
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(model),
+    loadMarkings(num16),
+    loadMarkings(num44),
+    new TextureLoader().loadAsync(shadow),
+  ]);
   car.add(gltf.scene);
   scene.add(car);
   const materials = upgradeMaterials(car);
-  await splitMarkings(materials.numbers, { num16, num44 });
+  splitMarkings(materials.numbers, { leftMap, rightMap });
 
-  const floor = await createFloor(car, { shadow, reflection });
+  const floor = createFloor(car, { shadowMap, reflection });
   scene.add(floor.group);
 
   const camera = new PerspectiveCamera();

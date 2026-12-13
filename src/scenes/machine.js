@@ -14,7 +14,7 @@ const PEEL_SPEED = 0.06; // per frame: a model that loads late catches up instea
 const whenIdle = window.requestIdleCallback ?? ((callback) => setTimeout(callback, 300));
 
 /** Act 5. The picture dissolves outwards from the Seam, and the real car is underneath. */
-export function createMachine(act, { wake }) {
+export function createMachine(act, { wake, loader }) {
   const canvas = $('canvas', act.el);
   const poster = $('.machine__poster', act.el);
   const zoomIn = $('[data-action="zoom-in"]', act.el);
@@ -137,7 +137,7 @@ export function createMachine(act, { wake }) {
     passive: true,
   });
 
-  whenIdle(load);
+  whenIdle(() => load().finally(loader.finish)); // with or without a car, the page opens
 
   return {
     /** Advances everything that moves by itself. Returns whether anything did. */

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-loading" style="--lit: 0.2">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -17,7 +17,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="./src/assets/hero-rim.webp" as="image" />
+    <link rel="preload" href="./src/assets/hero-rim.webp" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="./src/styles/index.css" />
     <script type="module" src="./src/main.js"></script>
   </head>
@@ -37,6 +37,14 @@
         <div data-sc-stage class="hero">
           <p class="wordmark">SF-26 <span>Unofficial fan site</span></p>
           <div class="hero__year" aria-hidden="true">2026</div>
+          <!-- Start lights: they run, again and again, until the 3D car is ready. Then the page opens. -->
+          <div class="loader" role="progressbar" aria-label="Loading the 3D car">
+            <i class="loader__light is-lit"></i>
+            <i class="loader__light"></i>
+            <i class="loader__light"></i>
+            <i class="loader__light"></i>
+            <i class="loader__light"></i>
+          </div>
           <img
             class="hero__car"
             src="./src/assets/hero-rim.webp"
@@ -47,6 +55,7 @@
           />
           <div class="hero__streaks" aria-hidden="true"></div>
           <div class="hero__scrim" aria-hidden="true"></div>
+          <p class="loader__label" aria-hidden="true">Getting the car to the grid</p>
           <div class="hero__copy" data-sc-cue="0 1 0 0">
             <h1><span>Ferrari 2026</span></h1>
             <p class="lede">SF-26. The first Ferrari built for the new Formula 1 rules.</p>

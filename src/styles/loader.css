@@ -1,0 +1,126 @@
+/*
+ * Start lights, behind the hero car. scenes/loader.js lights them, and opens the page by removing `is-loading`.
+ * While they are on, everything else is black, so the lamps and the car they light carry the whole picture.
+ */
+@media (scripting: enabled) {
+  .is-loading {
+    overflow: hidden;
+    scrollbar-gutter: stable; /* the page must not jump sideways when the scrollbar arrives */
+  }
+  .is-loading main > :not(#hero) {
+    visibility: hidden; /* keeps the Tab key from scrolling to the car's controls */
+  }
+  .is-loading .lights-on {
+    position: fixed; /* a reload halfway down the page shows the lights too */
+    inset: 0;
+  }
+  .is-loading .loader {
+    visibility: visible;
+    opacity: 1;
+    transition: none;
+  }
+
+  .is-loading .ground,
+  .is-loading .hero__year,
+  .is-loading .hero__scrim,
+  .is-loading .hero__copy p {
+    opacity: 0;
+  }
+  .is-loading .hero__car {
+    filter: brightness(calc(0.2 + 0.85 * var(--lit))) !important; /* over the hero scene's inline value */
+    transition: filter 180ms var(--ease-out);
+  }
+  .is-loading .hero__copy h1 span {
+    animation-play-state: paused; /* the headline waits for the lights to go out */
+  }
+}
+
+/* Lights out: the room comes up behind the car. */
+html:not(.is-loading) :is(.ground, .hero__year, .hero__scrim) {
+  animation: come-up 1100ms var(--ease-out);
+}
+@keyframes come-up {
+  from {
+    opacity: 0;
+  }
+}
+.hero__copy p {
+  transition: opacity 900ms var(--ease-out) 350ms;
+}
+
+.loader {
+  --lamp: min(12vw, 19svh);
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  display: flex;
+  gap: calc(var(--lamp) * 0.18);
+  translate: -50% -50%;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 500ms var(--ease-out) 150ms,
+    visibility 0s 650ms;
+}
+
+.loader__light {
+  display: grid;
+  gap: calc(var(--lamp) * 0.12);
+  padding: calc(var(--lamp) * 0.12);
+  border-radius: calc(var(--lamp) * 0.22);
+  background: linear-gradient(#2b2322, #141010);
+  box-shadow: inset 0 0 0 1px rgb(247 239 234 / 0.2);
+}
+.loader__light::before,
+.loader__light::after {
+  content: '';
+  width: var(--lamp);
+  height: var(--lamp);
+  border-radius: 50%;
+  --leds: radial-gradient(circle, transparent 42%, rgb(10 2 2 / 0.6) 72%) 50% 50% / calc(100% / 15) calc(100% / 15);
+  background: var(--leds), radial-gradient(circle at 50% 22%, #6b4d48, #2a1a18 62%);
+  box-shadow:
+    inset 0 0 0 2px #000,
+    inset 0 0 0 3px rgb(247 239 234 / 0.16);
+}
+.is-loading .loader__light.is-lit::before,
+.is-loading .loader__light.is-lit::after {
+  background: var(--leds), radial-gradient(circle, #fff6ea 0 14%, #ffb08c 32%, #ff3a1a 56%, #f00c00 80%);
+  box-shadow:
+    0 0 calc(var(--lamp) * 0.16) #ff5a3c,
+    0 0 calc(var(--lamp) * 0.7) rgb(255 28 8 / 0.75);
+}
+
+.loader__label {
+  position: absolute;
+  bottom: clamp(2.5rem, 8svh, 6rem);
+  left: var(--gutter);
+  z-index: 20;
+  max-width: 6.5em; /* two lines, clear of the front wing */
+  font: 800 clamp(1.7rem, 3.2vw, 3rem) / 1 var(--font-display);
+}
+html:not(.is-loading) .loader__label {
+  display: none; /* at once: the headline rises at the same spot */
+}
+
+@media (max-width: 860px) {
+  .loader {
+    top: 24%;
+  }
+  .loader__label {
+    bottom: 4.5rem;
+    max-width: none;
+  }
+}
+
+/* Reduced motion has no rising headline to hold back, so hide it until the lights go out. */
+@media (prefers-reduced-motion: reduce) and (scripting: enabled) {
+  .is-loading .hero__copy h1 {
+    opacity: 0;
+  }
+}
+@media (scripting: none) {
+  .loader__label {
+    display: none;
+  }
+}

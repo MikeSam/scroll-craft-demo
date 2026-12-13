@@ -15,8 +15,12 @@ before(async () => {
 });
 after(() => server.close());
 
-/** Opens the page, runs the test, and fails on any page error or broken request. */
-async function withPage({ args = WITH_GPU, ...context }, run) {
+/** The start lights have gone out, and the page can be scrolled. */
+const pageIsOpen = (page, timeout) =>
+  page.waitForFunction(() => !document.documentElement.classList.contains('is-loading'), null, { timeout });
+
+/** Opens the page, waits for the start lights, runs the test, and fails on any page error or broken request. */
+async function withPage({ args = WITH_GPU, isStalled = false, ...context }, run) {
   const browser = await chromium.launch({ channel: 'chrome', args });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, ...context });
@@ -25,7 +29,9 @@ async function withPage({ args = WITH_GPU, ...context }, run) {
     page.on('response', (response) => {
       if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
     });
-    await page.goto(server.resolvedUrls.local[0], { waitUntil: 'networkidle' });
+    if (isStalled) await page.route('**/*.glb', () => {}); // the model never arrives
+    await page.goto(server.resolvedUrls.local[0], { waitUntil: isStalled ? 'load' : 'networkidle' });
+    if (!isStalled) await pageIsOpen(page, 8000); // sooner than the loader's own limit
     await run(page);
     assert.deepEqual(problems, []);
   } finally {
@@ -177,6 +183,23 @@ test('the keyboard reaches every control from the top of the page, and each one 
     for (const { name, opacity } of reached) assert.ok(opacity > 0.9, `${name} has focus but cannot be seen`);
     const names = new Set(reached.map(({ name }) => name));
     assert.ok(names.isSupersetOf(new Set(['CANVAS', 'spin', 'zoom-in', 'A'])), [...names].join());
+  }));
+
+test('the page waits for the car, but not forever', () =>
+  withPage({ isStalled: true }, async (page) => {
+    const tryToScroll = async () => {
+      await page.mouse.wheel(0, 600);
+      await page.keyboard.press('Tab');
+      await rest(page, 500);
+      return scrollPosition(page);
+    };
+    await page.mouse.move(CAR.x, CAR.y);
+    assert.equal(await tryToScroll(), 0, 'locked while the lights are on');
+    for (const count of [5, 0, 5]) {
+      await page.waitForFunction((n) => document.querySelectorAll('.is-lit').length === n, count, { timeout: 3000 });
+    }
+    await pageIsOpen(page, 15_000);
+    assert.ok((await tryToScroll()) > 0, 'open once the wait is too long');
   }));
 
 test('scrolling back unwrites the signature', () =>

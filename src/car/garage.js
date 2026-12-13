@@ -9,7 +9,6 @@ import {
   PMREMGenerator,
   Scene,
   SRGBColorSpace,
-  TextureLoader,
 } from 'three';
 
 // Light panels: size, colour, brightness, position. A long warm softbox overhead, one each side, red walls at both ends.
@@ -69,7 +68,7 @@ function floorPlane({ map, width, depth, height, renderOrder }) {
 }
 
 /** A wet garage floor: a mirrored car under a translucent dark disc, plus a contact shadow. */
-export async function createFloor(car, { shadow, reflection }) {
+export function createFloor(car, { shadowMap, reflection }) {
   const group = new Group();
 
   const mirroredCar = reflection ? car.clone() : null;
@@ -86,7 +85,6 @@ export async function createFloor(car, { shadow, reflection }) {
     height: -0.03,
     renderOrder: 4,
   });
-  const shadowMap = await new TextureLoader().loadAsync(shadow);
   shadowMap.colorSpace = SRGBColorSpace;
   const contact = floorPlane({ map: shadowMap, width: 3.4, depth: 7, height: -0.025, renderOrder: 5 });
   group.add(disc, contact);
