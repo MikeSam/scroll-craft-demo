@@ -1,0 +1,74 @@
+:root {
+  /* Whole, even pixels: the picture of the car then lands exactly on the live one, without being resampled. */
+  --car-height: round(min(96svh, 205vw), 2px);
+  --car-width: round(var(--car-height) * 0.4518, 2px); /* the proportions of the two photos */
+  --car-offset: 0svh; /* from the centre of the stage. camera-path.js has to match it. */
+}
+
+/*
+ * Half a car. scenes/weld.js brings the two together, then --peel (0 to 1) dissolves them outwards from the Seam.
+ * --front is how far the dissolve has come, and --feather how soft it is, both measured from the centre line.
+ */
+.machine {
+  --feather: calc(var(--car-width) * 0.26);
+  --front: calc(var(--peel, 0) * (var(--car-width) / 2 + var(--feather)));
+}
+.half {
+  --slide: calc(var(--weld-gap, 42vw) + var(--weld-recoil, 0px));
+  --dissolve: transparent calc(50% + var(--front) - var(--feather)), #000 calc(50% + var(--front));
+
+  position: absolute;
+  top: calc(50% + var(--car-offset));
+  left: 50%;
+  width: var(--car-width);
+  max-width: none;
+  height: var(--car-height);
+  pointer-events: none; /* dissolved or not, drags belong to the car behind */
+  will-change: transform;
+}
+.half--left {
+  clip-path: inset(0 50% 0 0);
+  mask-image: linear-gradient(to left, var(--dissolve));
+  transform: translate(calc(-50% - var(--slide)), -50%);
+}
+.half--right {
+  clip-path: inset(0 0 0 50%);
+  mask-image: linear-gradient(to right, var(--dissolve));
+  transform: translate(calc(-50% + var(--slide)), -50%);
+}
+
+.weld-caption {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  font-size: min(8.8vw, 12rem, calc(23vw - var(--car-height) * 0.09));
+  opacity: 0;
+  pointer-events: none;
+}
+.weld-caption span {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+}
+.weld-caption span:first-child {
+  right: calc(50% + var(--car-height) * 0.2);
+}
+.weld-caption span:last-child {
+  left: calc(50% + var(--car-height) * 0.2);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --car-height: round(min(80svh, 205vw), 2px);
+    --car-offset: -5svh;
+  }
+  .weld-caption {
+    inset: auto var(--gutter) 3.5svh;
+    font-size: min(17vw, 9svh);
+  }
+  .weld-caption span {
+    position: static;
+    translate: none;
+  }
+}

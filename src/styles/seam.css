@@ -1,0 +1,67 @@
+/* One red line across the whole page. scenes/seam.js draws, turns and hides it. */
+:root {
+  --split: 50svh; /* where the line lies on phones, between the car above and the driver below */
+}
+
+.seam {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: clip;
+  pointer-events: none;
+  visibility: hidden;
+}
+.seam__turn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 100svh;
+  margin: -50svh 0 0 -1px;
+}
+.seam__line,
+.seam__flash {
+  position: absolute;
+  inset: 0;
+  background: var(--rosso);
+}
+.seam__flash {
+  inset-inline: -2px;
+  background: #ffe3d6;
+  opacity: var(--weld-flash, 0);
+}
+.seam__label {
+  position: absolute;
+  top: 2.2rem;
+  font: 800 1.15rem/1 var(--font-display);
+  letter-spacing: 0.04em;
+  transition: opacity var(--slow) var(--ease-out);
+}
+.seam__label--16 {
+  right: calc(50% + 0.9rem);
+}
+.seam__label--44 {
+  left: calc(50% + 0.9rem);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --split: 37svh;
+  }
+  .seam__label {
+    right: var(--gutter);
+    left: auto;
+  }
+  .seam__label--16 {
+    top: calc(var(--split) - 1.7rem);
+  }
+  .seam__label--44 {
+    top: calc(var(--split) + 0.7rem);
+  }
+}
+
+@media (max-width: 860px) and (max-height: 740px) {
+  :root {
+    --split: 29svh;
+  }
+}

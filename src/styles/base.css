@@ -1,0 +1,100 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: color-mix(in oklab, var(--ink) 26%, transparent) transparent;
+  scrollbar-width: thin;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--ink);
+  font: var(--text-base) / 1.62 var(--font-text);
+  letter-spacing: -0.005em;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--rosso);
+  color: var(--on-rosso);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.lede {
+  max-width: 46ch;
+  font-size: var(--text-lg);
+  line-height: 1.44;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.small {
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+/* One lamp behind every act. scenes/backdrop.js sets its heat. */
+.ground {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--heat, 0.5);
+  background: radial-gradient(90% 80% at 50% 56%, #8a0000 0%, #4a0404 32%, rgb(42 5 5 / 0.55) 58%, transparent 82%);
+}
+
+/* Film grain, so the dark gradients do not band. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.045;
+  pointer-events: none;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+}

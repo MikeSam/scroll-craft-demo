@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ferrari 2026: an unofficial fan page</title>
+    <meta
+      name="description"
+      content="An unofficial fan site about the Ferrari SF-26, Charles Leclerc and Lewis Hamilton in the 2026 Formula 1 season."
+    />
+    <meta name="theme-color" content="#0B0707" />
+    <link rel="icon" href="./src/assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="./src/assets/fonts/big-shoulders-display-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="./src/assets/hero-rim.webp" as="image" />
+    <link rel="stylesheet" href="./src/styles/index.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <div class="ground" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- One red line divides car from driver, welds two half cars together, then becomes the axis the 3D car turns around. -->
+    <div class="seam" aria-hidden="true">
+      <div class="seam__turn"><i class="seam__line"></i><i class="seam__flash"></i></div>
+      <span class="seam__label seam__label--16">16</span><span class="seam__label seam__label--44">44</span>
+    </div>
+
+    <main>
+      <!-- Act 1: anticipation -->
+      <section id="hero" data-sc-act="pin" data-sc-span="1.5">
+        <div data-sc-stage class="hero">
+          <p class="wordmark">SF-26 <span>Unofficial fan site</span></p>
+          <div class="hero__year" aria-hidden="true">2026</div>
+          <img
+            class="hero__car"
+            src="./src/assets/hero-rim.webp"
+            width="2000"
+            height="1400"
+            alt=""
+            fetchpriority="high"
+          />
+          <div class="hero__streaks" aria-hidden="true"></div>
+          <div class="hero__scrim" aria-hidden="true"></div>
+          <div class="hero__copy" data-sc-cue="0 1 0 0">
+            <h1><span>Ferrari 2026</span></h1>
+            <p class="lede">SF-26. The first Ferrari built for the new Formula 1 rules.</p>
+            <p class="small">The 72nd Formula 1 car from Maranello.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Act 2: warmth -->
+      <section
+        id="leclerc"
+        class="driver driver--16"
+        data-sc-act="pin"
+        data-sc-span="2.8"
+        aria-labelledby="leclerc-name"
+      >
+        <div data-sc-stage>
+          <div class="bay">
+            <img
+              class="car"
+              src="./src/assets/car1.webp"
+              srcset="./src/assets/car1-m.webp 633w, ./src/assets/car1.webp 994w"
+              sizes="(max-width: 860px) 42vw, 45svh"
+              width="994"
+              height="2200"
+              alt="Charles Leclerc's number 16 Ferrari SF-26 seen from directly above"
+              loading="lazy"
+            />
+          </div>
+          <div class="side">
+            <div class="number" aria-hidden="true">16</div>
+            <img
+              class="portrait"
+              src="./src/assets/driver1.webp"
+              width="720"
+              height="2069"
+              alt="Charles Leclerc in Ferrari race overalls, holding his helmet"
+              loading="lazy"
+            />
+            <div class="side__scrim" aria-hidden="true"></div>
+            <h2 id="leclerc-name" class="name" aria-label="Charles Leclerc">
+              <span data-sc-cue="0.28 1 0.3 0" data-sc-kinetic="chars">CHARLES</span>
+              <span data-sc-cue="0.36 1 0.34 0" data-sc-kinetic="chars">LECLERC</span>
+            </h2>
+            <div class="facts">
+              <ul>
+                <li data-sc-cue="0.46 1 0.14 0">Monégasque. Born in Monte Carlo, 16 October 1997.</li>
+                <li data-sc-cue="0.53 1 0.16 0">At Ferrari since 2019. 2026 was his eighth season with the team.</li>
+                <li data-sc-cue="0.6 1 0.18 0">Won the 2026 British Grand Prix at Silverstone.</li>
+              </ul>
+              <div class="sign" role="img" aria-label="Charles Leclerc's signature"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Act 3: gravity -->
+      <section
+        id="hamilton"
+        class="driver driver--44"
+        data-sc-act="pin"
+        data-sc-span="2.6"
+        aria-labelledby="hamilton-name"
+      >
+        <div data-sc-stage>
+          <div class="bay">
+            <img
+              class="car"
+              src="./src/assets/car2.webp"
+              srcset="./src/assets/car2-m.webp 633w, ./src/assets/car2.webp 994w"
+              sizes="(max-width: 860px) 42vw, 45svh"
+              width="994"
+              height="2200"
+              alt="Lewis Hamilton's number 44 Ferrari SF-26 seen from directly above"
+              loading="lazy"
+            />
+          </div>
+          <div class="side">
+            <div class="number" aria-hidden="true">44</div>
+            <img
+              class="portrait"
+              src="./src/assets/driver2.webp"
+              width="720"
+              height="2069"
+              alt="Lewis Hamilton in Ferrari race overalls, hands folded"
+              loading="lazy"
+            />
+            <div class="side__scrim" aria-hidden="true"></div>
+            <h2 id="hamilton-name" class="name" aria-label="Lewis Hamilton">
+              <span data-sc-cue="0.2 1 0.4 0" data-sc-kinetic="chars">LEWIS</span>
+              <span data-sc-cue="0.28 1 0.46 0" data-sc-kinetic="chars">HAMILTON</span>
+            </h2>
+            <div class="facts">
+              <ul>
+                <li data-sc-cue="0.4 1 0.16 0">British. Born in Stevenage, 7 January 1985.</li>
+                <li data-sc-cue="0.47 1 0.18 0">Seven-time World Champion. Joined Ferrari in 2025.</li>
+                <li data-sc-cue="0.54 1 0.2 0">
+                  2026: won the Barcelona-Catalunya Grand Prix and took his first pole for Ferrari.
+                </li>
+                <li data-sc-cue="0.61 1 0.22 0">Fifth in the championship with 283 points.</li>
+              </ul>
+              <div class="sign" role="img" aria-label="Lewis Hamilton's signature"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Acts 4 and 5: the two halves are welded together, and the picture becomes a real car. One pinned stage. -->
+      <section id="machine" class="machine" data-sc-act="pin" data-sc-span="5.8" aria-labelledby="machine-title">
+        <div data-sc-stage>
+          <img
+            class="machine__poster"
+            src="./src/assets/poster.webp"
+            width="2000"
+            height="1250"
+            alt=""
+            loading="lazy"
+          />
+          <canvas
+            tabindex="0"
+            role="img"
+            aria-label="Interactive 3D model of the Ferrari SF-26. Arrow keys turn and tilt it, plus and minus zoom."
+          ></canvas>
+          <img
+            class="half half--left"
+            src="./src/assets/car1.webp"
+            width="994"
+            height="2200"
+            alt="The left half of Leclerc's car and the right half of Hamilton's car joined along the centreline"
+            loading="lazy"
+          />
+          <img class="half half--right" src="./src/assets/car2.webp" width="994" height="2200" alt="" loading="lazy" />
+
+          <h2 class="weld-caption"><span>16 + 44.</span> <span>One team.</span></h2>
+
+          <p class="callout" data-point="0.45,0.32,2.5"><b>New-era aero</b>Shaped by the 2026 regulations.</p>
+          <p class="callout" data-point="0.3,0.86,-0.85">
+            <b>Ferrari power unit</b>Under the engine cover, behind the driver.
+          </p>
+
+          <div class="close__scrim" aria-hidden="true"></div>
+          <div class="close">
+            <h2 id="machine-title" data-sc-cue="0.865 1 0.35 0">
+              <span>Forza<br />Ferrari.</span>
+            </h2>
+            <div class="close__actions" data-sc-cue="0.88 1 0.4 0">
+              <button type="button" class="cta" data-action="spin">Spin the SF-26</button>
+              <div class="zoom" role="group" aria-label="Zoom the car">
+                <button type="button" data-action="zoom-out" aria-label="Zoom out" disabled>&minus;</button
+                ><button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
+              </div>
+              <p class="small">Drag the car any way you like. Pinch to zoom.</p>
+            </div>
+          </div>
+          <footer class="footer" data-sc-cue="0.895 1 0.4 0">
+            <p>
+              Unofficial, non-commercial fan site. Not affiliated with or endorsed by Scuderia Ferrari HP, Ferrari
+              S.p.A., the drivers or any sponsor. All names, logos and marks belong to their owners. This website is
+              unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA
+              FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.
+            </p>
+            <p class="credit">
+              3D model:
+              <a href="https://sketchfab.com/3d-models/2026-ferrari-sf-26-e5ca6cecdc42449283f4bed27360f2a7"
+                >2026 Ferrari SF-26</a
+              >
+              by <a href="https://sketchfab.com/Tyler_Dave">Dave Love SketchFab</a>,
+              <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed: compressed, new materials
+              and lighting, number and name markings edited.
+            </p>
+            <a href="https://www.ferrari.com/en-EN/formula1">Official team page</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+/* What scrollcraft.js expects from the page. It adds the classes and drives the cues itself. */
+.sc-act--pinned {
+  position: relative;
+}
+.sc-stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  overflow: clip;
+}
+
+/* Text cues: hidden until the engine fades them in. */
+[data-sc-cue] {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.sc-is-split {
+  opacity: 1 !important; /* the letters carry the fade instead */
+}
+
+/* Names assemble letter by letter, each one rising from behind its own mask. */
+.sc-split {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.sc-split__i {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Without JavaScript the acts become ordinary sections with everything visible. */
+@media (scripting: none) {
+  [data-sc-act] {
+    position: relative;
+    min-height: 100svh;
+  }
+  [data-sc-cue],
+  .weld-caption {
+    opacity: 1;
+  }
+}

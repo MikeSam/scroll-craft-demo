@@ -1,0 +1,36 @@
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('../assets/fonts/big-shoulders-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --canvas: #0b0707; /* the page ground. scenes/backdrop.js blends it from act to act. */
+  --surface: #1a0c0b;
+  --ink: #f7efea;
+  --ink-soft: #bfa7a1;
+  --hairline: color-mix(in oklab, var(--ink) 22%, transparent);
+  --rosso: #dc0000;
+  --rosso-dark: #b90000;
+  --on-rosso: #fff7f2;
+
+  --font-display: 'Big Shoulders Display', system-ui, sans-serif;
+  --font-text: 'Geist', system-ui, sans-serif;
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.95rem);
+  --text-base: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+  --text-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --fast: 160ms;
+  --slow: 420ms;
+}

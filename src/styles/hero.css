@@ -1,0 +1,111 @@
+.wordmark {
+  position: absolute;
+  top: 2.2rem;
+  left: var(--gutter);
+  z-index: 25;
+  font: 800 1.15rem/1 var(--font-display);
+  letter-spacing: 0.04em;
+}
+.wordmark span {
+  margin-left: 0.8rem;
+  color: var(--ink-soft);
+  font: 400 var(--text-xs) / 1 var(--font-text);
+  letter-spacing: 0;
+}
+
+/* Three planes, back to front: the year, the car, the light streaks. */
+.hero__year {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  translate: -50% -50%;
+  color: transparent;
+  font: 900 min(46vw, 92svh) / 0.8 var(--font-display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  -webkit-text-stroke: 2px rgb(220 0 0 / 0.62);
+  will-change: transform;
+}
+.hero__car {
+  position: absolute;
+  top: 50%;
+  left: 62%;
+  width: min(104vw, 150svh);
+  max-width: none;
+  height: auto;
+  translate: -50% -47%;
+  filter: brightness(0.5);
+  will-change: transform, filter;
+}
+.hero__streaks {
+  position: absolute;
+  inset: -20% -10%;
+  opacity: 0.3;
+  background:
+    linear-gradient(90deg, transparent 8%, rgb(255 90 60 / 0.5) 34%, transparent 60%) 0 71% / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent 40%, rgb(255 90 60 / 0.45) 72%, transparent 96%) 0 77% / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent 20%, rgb(255 190 160 / 0.35) 46%, transparent 66%) 0 84% / 100% 1px no-repeat;
+  will-change: transform;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(88% 74% at 4% 100%, rgb(11 7 7 / 0.97) 0%, rgb(11 7 7 / 0.95) 56%, transparent 86%);
+}
+.hero__copy {
+  position: absolute;
+  bottom: clamp(2.5rem, 8svh, 6rem);
+  left: var(--gutter);
+  z-index: 20;
+  display: grid;
+  gap: 0.9rem;
+}
+.hero__copy h1 {
+  overflow: hidden;
+  padding-top: 0.04em;
+  font-size: clamp(4.2rem, 11.5vw, 11.5rem);
+}
+.hero__copy h1 span {
+  display: block;
+  animation: rise 900ms var(--ease-out) 120ms both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(102%);
+  }
+}
+
+@media (max-width: 860px) {
+  .wordmark {
+    top: 1.4rem;
+  }
+  .hero__year {
+    top: 27%;
+    font-size: 47vw;
+  }
+  .hero__car {
+    top: 46%;
+    left: 50%;
+    width: 148vw;
+  }
+  .hero__scrim {
+    background: linear-gradient(to top, rgb(11 7 7 / 0.96) 12%, rgb(11 7 7 / 0.7) 34%, transparent 52%);
+  }
+  .hero__copy {
+    right: var(--gutter);
+    bottom: 4.5rem;
+  }
+  .hero__copy h1 {
+    font-size: 21vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__car {
+    filter: none;
+  }
+  .hero__copy h1 span {
+    animation: none;
+  }
+}
