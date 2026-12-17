@@ -44,6 +44,7 @@ export async function createCar(canvas, { maxPixelRatio = 2, reflection = true, 
   scene.add(keyLight);
 
   const car = new Group();
+  onProgress?.(0); // the download starts now, so does the loader's stall timer
   const [gltf, leftMap, rightMap, shadowMap] = await Promise.all([
     new GLTFLoader()
       .setMeshoptDecoder(MeshoptDecoder)

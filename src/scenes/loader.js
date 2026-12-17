@@ -3,7 +3,7 @@ import { prefersReducedMotion } from '../lib/media.js';
 
 const BEAT = 230; // ms between two lights
 const HOLD = 2; // extra beats with all five on
-const LONGEST_WAIT = 10_000; // ms. A stalled download must not lock the page: the photos stand in for the car.
+const LONGEST_STALL = 10_000; // ms without sf26.glb progress. A stalled download must not lock the page: the photos stand in for the car.
 
 /**
  * The start lights. All five come on one by one, hold, go out, and start again until the 3D car is ready. Then the
@@ -37,11 +37,13 @@ export function createLoader() {
   const finish = () => {
     isReady = true;
   };
-  setTimeout(finish, LONGEST_WAIT);
+  let stall; // started when sf26.glb is requested: only its download is timed
 
   const percent = $('.loader__percent');
   /** @param {number} fraction How much of the car has downloaded, 0 to 1. */
   const progress = (fraction) => {
+    clearTimeout(stall); // a slow download is still a download: only silence counts as a stall
+    stall = setTimeout(finish, LONGEST_STALL);
     percent.textContent = `${Math.round(fraction * 100)}%`;
     setVar(root, '--loaded', fraction);
   };
