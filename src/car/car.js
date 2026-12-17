@@ -24,6 +24,32 @@ import { loadMarkings, splitMarkings, upgradeMaterials } from './materials.js';
 const KEY_LIGHT = { low: new Color('#fff0e4'), overhead: new Color('#f3f5ff') };
 
 /**
+ * Downloads a .glb and reports how much has arrived. The total comes from the file's own header (bytes 8 to 11):
+ * Content-Length can't be trusted, because a server that compresses the file sends the compressed size.
+ *
+ * @param {string} url
+ * @param {(fraction: number) => void} [onProgress]
+ */
+async function download(url, onProgress) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} responded with ${response.status}`);
+  const reader = response.body.getReader();
+  const chunks = [];
+  let loaded = 0;
+  let total = 0;
+  for (let read = await reader.read(); !read.done; read = await reader.read()) {
+    chunks.push(read.value);
+    loaded += read.value.byteLength;
+    if (!total && loaded >= 12) {
+      const header = Uint8Array.from(chunks.flatMap((chunk) => [...chunk.subarray(0, 12)])); // the first chunks may be tiny
+      total = new DataView(header.buffer).getUint32(8, true);
+    }
+    if (total) onProgress?.(Math.min(loaded / total, 1)); // a file that isn't a GLB has no length there
+  }
+  return new Blob(chunks).arrayBuffer();
+}
+
+/**
  * The real 3D SF-26. Loaded as its own chunk, because three.js is by far the heaviest thing on the page.
  *
  * @param {HTMLCanvasElement} canvas
@@ -46,9 +72,7 @@ export async function createCar(canvas, { maxPixelRatio = 2, reflection = true, 
   const car = new Group();
   onProgress?.(0); // the download starts now, so does the loader's stall timer
   const [gltf, leftMap, rightMap, shadowMap] = await Promise.all([
-    new GLTFLoader()
-      .setMeshoptDecoder(MeshoptDecoder)
-      .loadAsync(model, (event) => event.lengthComputable && onProgress?.(event.loaded / event.total)),
+    download(model, onProgress).then((glb) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(glb, '')),
     loadMarkings(num16),
     loadMarkings(num44),
     new TextureLoader().loadAsync(shadow),
