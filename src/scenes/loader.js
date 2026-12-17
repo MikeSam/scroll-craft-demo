@@ -38,5 +38,12 @@ export function createLoader() {
     isReady = true;
   };
   setTimeout(finish, LONGEST_WAIT);
-  return { finish };
+
+  const percent = $('.loader__percent');
+  /** @param {number} fraction How much of the car has downloaded, 0 to 1. */
+  const progress = (fraction) => {
+    percent.textContent = `${Math.round(fraction * 100)}%`;
+    setVar(root, '--loaded', fraction);
+  };
+  return { finish, progress };
 }

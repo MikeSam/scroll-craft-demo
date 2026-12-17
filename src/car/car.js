@@ -30,8 +30,9 @@ const KEY_LIGHT = { low: new Color('#fff0e4'), overhead: new Color('#f3f5ff') };
  * @param {object} [options]
  * @param {number} [options.maxPixelRatio]
  * @param {boolean} [options.reflection] Draw the car twice, for the wet floor.
+ * @param {(fraction: number) => void} [options.onProgress] How much of the model has arrived, 0 to 1.
  */
-export async function createCar(canvas, { maxPixelRatio = 2, reflection = true } = {}) {
+export async function createCar(canvas, { maxPixelRatio = 2, reflection = true, onProgress } = {}) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = NeutralToneMapping;
   renderer.setPixelRatio(Math.min(devicePixelRatio, maxPixelRatio));
@@ -44,7 +45,9 @@ export async function createCar(canvas, { maxPixelRatio = 2, reflection = true }
 
   const car = new Group();
   const [gltf, leftMap, rightMap, shadowMap] = await Promise.all([
-    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(model),
+    new GLTFLoader()
+      .setMeshoptDecoder(MeshoptDecoder)
+      .loadAsync(model, (event) => event.lengthComputable && onProgress?.(event.loaded / event.total)),
     loadMarkings(num16),
     loadMarkings(num44),
     new TextureLoader().loadAsync(shadow),

@@ -48,7 +48,11 @@ export function createMachine(act, { wake, loader }) {
   async function load() {
     try {
       const { createCar } = await import('../car/car.js');
-      car = await createCar(canvas, { maxPixelRatio: isCoarsePointer ? 1.5 : 2, reflection: !isCoarsePointer });
+      car = await createCar(canvas, {
+        maxPixelRatio: isCoarsePointer ? 1.5 : 2,
+        reflection: !isCoarsePointer,
+        onProgress: loader.progress,
+      });
     } catch (error) {
       fail(error);
       return;
