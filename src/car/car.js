@@ -13,12 +13,10 @@ import {
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import model from '../assets/sf26.glb?url';
-import num16 from '../assets/num16.webp';
-import num44 from '../assets/num44.webp';
 import shadow from '../assets/shadow.webp';
 import { ramp } from '../lib/math.js';
 import { bakeGarageLight, createFloor } from './garage.js';
-import { loadMarkings, splitMarkings, upgradeMaterials } from './materials.js';
+import { upgradeMaterials } from './materials.js';
 
 // Warm at floor level. Cool enough overhead to cancel the warm softbox, so white paint reads as white.
 const KEY_LIGHT = { low: new Color('#fff0e4'), overhead: new Color('#f3f5ff') };
@@ -71,16 +69,13 @@ export async function createCar(canvas, { maxPixelRatio = 2, reflection = true, 
 
   const car = new Group();
   onProgress?.(0); // the download starts now, so does the loader's stall timer
-  const [gltf, leftMap, rightMap, shadowMap] = await Promise.all([
+  const [gltf, shadowMap] = await Promise.all([
     download(model, onProgress).then((glb) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(glb, '')),
-    loadMarkings(num16),
-    loadMarkings(num44),
     new TextureLoader().loadAsync(shadow),
   ]);
   car.add(gltf.scene);
   scene.add(car);
-  const materials = upgradeMaterials(car);
-  splitMarkings(materials.numbers, { leftMap, rightMap });
+  upgradeMaterials(car);
 
   const floor = createFloor(car, { shadowMap, reflection });
   scene.add(floor.group);

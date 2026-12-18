@@ -1,4 +1,4 @@
-import { DoubleSide, MeshPhysicalMaterial, RepeatWrapping, SRGBColorSpace, TextureLoader } from 'three';
+import { DoubleSide, MeshPhysicalMaterial } from 'three';
 
 const ANISOTROPY = 8;
 
@@ -43,32 +43,4 @@ export function upgradeMaterials(car) {
   materials.tyre_sides.color.setRGB(1.75, 1.75, 1.75); // the source tyres render pure black
   materials.driver_color.color.set('#0b0a0a'); // the camera on the roll hoop: black, as in the photos
   return materials;
-}
-
-export async function loadMarkings(url) {
-  const texture = await new TextureLoader().loadAsync(url);
-  texture.wrapS = RepeatWrapping;
-  texture.wrapT = RepeatWrapping;
-  texture.colorSpace = SRGBColorSpace;
-  texture.anisotropy = ANISOTROPY;
-  return texture;
-}
-
-/**
- * The weld, carried into 3D: markings left of the car's centreline are #16, right of it #44.
- * Patches the stock shader to pick one of two textures by world position.
- */
-export function splitMarkings(material, { leftMap, rightMap }) {
-  material.map = rightMap;
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.leftMap = { value: leftMap };
-    shader.vertexShader = `varying float vSide;\n${shader.vertexShader.replace(
-      '#include <project_vertex>',
-      '#include <project_vertex>\nvSide = (modelMatrix * vec4(transformed, 1.)).x;',
-    )}`;
-    shader.fragmentShader = `varying float vSide;\nuniform sampler2D leftMap;\n${shader.fragmentShader.replace(
-      '#include <map_fragment>',
-      'diffuseColor *= vSide > 0. ? texture2D(leftMap, vMapUv) : texture2D(map, vMapUv);',
-    )}`;
-  };
 }
