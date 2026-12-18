@@ -3,6 +3,13 @@
 A scroll-driven fan page about the Ferrari SF-26 and its two drivers. Leclerc's and Hamilton's cars are welded together
 along one red line, and the flat picture then turns into a real 3D car you can spin, tilt and zoom.
 
+The purpose of this project is to test what the [scroll-craft](https://github.com/nateherkai/scroll-craft) skill can do
+with scroll animation.
+
+[![Scrolling through the site, at double speed](doc/f1-promo.gif)](doc/f1-promo.mp4)
+
+Click the animation for the full-quality recording.
+
 ## Run it
 
 Needs Node 22.12 or newer.
