@@ -8,7 +8,7 @@ with scroll animation.
 
 [![Scrolling through the site, at double speed](doc/f1-promo.gif)](doc/f1-promo.mp4)
 
-Click the animation for the full-quality recording.
+[Watch the full-quality recording (MP4, 46 s)](doc/f1-promo.mp4)
 
 ## Run it
 
